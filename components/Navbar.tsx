@@ -83,7 +83,7 @@ export default function Navbar() {
           <motion.button
             style={{ x: magX, y: magY }}
             onMouseMove={magMove as React.MouseEventHandler<HTMLButtonElement>}
-            onMouseLeave={magLeave as React.MouseEventHandler<HTMLButtonElement>}
+            onMouseLeave={() => magLeave()}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.8 }}

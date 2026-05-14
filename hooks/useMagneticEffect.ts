@@ -12,7 +12,8 @@ export function useMagneticEffect(strength: number = 0.35) {
   const y = useSpring(0, { stiffness: 180, damping: 16, mass: 0.5 });
 
   const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLElement>) => {
+    (e?: React.MouseEvent<HTMLElement>) => {
+      if (!e) return;
       const el = e.currentTarget;
       const rect = el.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;

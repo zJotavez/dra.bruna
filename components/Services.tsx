@@ -135,7 +135,7 @@ function ViewAllButton() {
       href="/cases"
       style={{ x, y }}
       onMouseMove={handleMouseMove as React.MouseEventHandler<HTMLAnchorElement>}
-      onMouseLeave={handleMouseLeave as React.MouseEventHandler<HTMLAnchorElement>}
+      onMouseLeave={() => handleMouseLeave()}
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
