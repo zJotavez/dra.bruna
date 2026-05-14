@@ -49,7 +49,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
   const handleMouseLeave = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       setTilt({ x: 0, y: 0 });
-      magLeave(e as unknown as React.MouseEvent<HTMLElement>);
+      magLeave();
     },
     [magLeave]
   );
