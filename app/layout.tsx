@@ -15,6 +15,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://drabruna-test.vercel.app'),
   title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
   description: 'Transformação de sorrisos com cuidado, estética e naturalidade. Cirurgiã-dentista formada pela UPE (CRO/PE: 21591). Atendimento premium em Pernambuco.',
   keywords: ['dentista recife', 'odontologia estética', 'dra bruna santana', 'clareamento dental', 'prevenção odontológica', 'upe dentista'],
@@ -22,11 +23,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
     description: 'Transformando sorrisos com cuidado, estética e naturalidade. Conheça o atendimento humanizado da Dra. Bruna Santana.',
-    url: 'https://drabrunasantana.vercel.app',
+    url: 'https://drabruna-test.vercel.app',
     siteName: 'Dra. Bruna Santana',
     images: [
       {
-        url: 'https://drabrunasantana.vercel.app/images/bruna-perfil.png',
+        url: 'https://drabruna-test.vercel.app/images/bruna-perfil.png',
         width: 1200,
         height: 630,
         alt: 'Dra. Bruna Santana — Odontologia Moderna',
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
     description: 'Odontologia moderna, preventiva e estética para você sorrir com confiança.',
-    images: ['https://drabrunasantana.vercel.app/images/bruna-perfil.png'],
+    images: ['https://drabruna-test.vercel.app/images/bruna-perfil.png'],
   },
   icons: {
     icon: '/favicon.ico',
