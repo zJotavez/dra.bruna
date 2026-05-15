@@ -15,21 +15,21 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'Dra. Bruna Santana — Odontologia Moderna, Estética e Humanizada',
-  description: 'Cirurgiã-dentista formada pela UPE, com foco em odontologia preventiva, estética e tratamentos clínicos. Atendimento humanizado e personalizado.',
-  keywords: ['dentista recife', 'odontologia estética', 'dra bruna santana', 'clareamento dental', 'prevenção odontológica'],
+  title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
+  description: 'Transformação de sorrisos com cuidado, estética e naturalidade. Cirurgiã-dentista formada pela UPE (CRO/PE: 21591). Atendimento premium em Pernambuco.',
+  keywords: ['dentista recife', 'odontologia estética', 'dra bruna santana', 'clareamento dental', 'prevenção odontológica', 'upe dentista'],
   authors: [{ name: 'Dra. Bruna Santana' }],
   openGraph: {
-    title: 'Dra. Bruna Santana — Odontologia Moderna, Estética e Humanizada',
+    title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
     description: 'Transformando sorrisos com cuidado, estética e naturalidade. Conheça o atendimento humanizado da Dra. Bruna Santana.',
-    url: 'https://bruna-santana.vercel.app',
+    url: 'https://drabrunasantana.vercel.app',
     siteName: 'Dra. Bruna Santana',
     images: [
       {
-        url: '/images/bruna-perfil.png',
+        url: 'https://drabrunasantana.vercel.app/images/bruna-perfil.png',
         width: 1200,
         height: 630,
-        alt: 'Dra. Bruna Santana — Odontologia Estética',
+        alt: 'Dra. Bruna Santana — Odontologia Moderna',
       },
     ],
     locale: 'pt_BR',
@@ -37,12 +37,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dra. Bruna Santana — Odontologia Moderna, Estética e Humanizada',
+    title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
     description: 'Odontologia moderna, preventiva e estética para você sorrir com confiança.',
-    images: ['/images/bruna-perfil.png'],
+    images: ['https://drabrunasantana.vercel.app/images/bruna-perfil.png'],
   },
   icons: {
-    icon: '/images/bruna-perfil.png',
+    icon: '/favicon.ico',
   },
 };
 
