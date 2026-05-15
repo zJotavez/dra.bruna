@@ -27,10 +27,10 @@ export const metadata: Metadata = {
     siteName: 'Dra. Bruna Santana',
     images: [
       {
-        url: 'https://drabruna-test.vercel.app/images/bruna-perfil.png',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Dra. Bruna Santana — Odontologia Moderna',
+        alt: 'Dra. Bruna Santana',
       },
     ],
     locale: 'pt_BR',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
     description: 'Odontologia moderna, preventiva e estética para você sorrir com confiança.',
-    images: ['https://drabruna-test.vercel.app/images/bruna-perfil.png'],
+    images: ['/og-image.png'],
   },
   icons: {
     icon: '/favicon.ico',
