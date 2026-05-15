@@ -16,20 +16,18 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://drabruna-test.vercel.app'),
-  title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
-  description: 'Transformação de sorrisos com cuidado, estética e naturalidade. Cirurgiã-dentista formada pela UPE (CRO/PE: 21591). Atendimento premium em Pernambuco.',
-  keywords: ['dentista recife', 'odontologia estética', 'dra bruna santana', 'clareamento dental', 'prevenção odontológica', 'upe dentista'],
-  authors: [{ name: 'Dra. Bruna Santana' }],
+  title: 'Dra. Bruna Santana — Odontologia Moderna',
+  description: 'Transformação de sorrisos com cuidado, estética e naturalidade. Cirurgiã-dentista pela UPE (CRO/PE: 21591).',
   openGraph: {
-    title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
-    description: 'Transformando sorrisos com cuidado, estética e naturalidade. Conheça o atendimento humanizado da Dra. Bruna Santana.',
+    title: 'Dra. Bruna Santana — Odontologia Moderna',
+    description: 'Transformação de sorrisos com cuidado, estética e naturalidade. Dra. Bruna Santana (CRO/PE: 21591).',
     url: 'https://drabruna-test.vercel.app',
     siteName: 'Dra. Bruna Santana',
     images: [
       {
-        url: '/share-bruna.png',
-        width: 1200,
-        height: 630,
+        url: '/opengraph-image.png',
+        width: 800,
+        height: 800,
         alt: 'Dra. Bruna Santana',
       },
     ],
@@ -37,13 +35,19 @@ export const metadata: Metadata = {
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
-    description: 'Odontologia moderna, preventiva e estética para você sorrir com confiança.',
-    images: ['/share-bruna.png'],
+    card: 'summary',
+    title: 'Dra. Bruna Santana — Odontologia Moderna',
+    description: 'Transformação de sorrisos com cuidado, estética e naturalidade.',
+    images: ['/opengraph-image.png'],
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: [
+      { url: '/favicon.png' },
+      { url: '/favicon.ico' },
+    ],
+    apple: [
+      { url: '/apple-touch-icon.png' },
+    ],
   },
 };
 
