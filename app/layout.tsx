@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: 'Dra. Bruna Santana',
     images: [
       {
-        url: '/og-image.png',
+        url: '/share-bruna.png',
         width: 1200,
         height: 630,
         alt: 'Dra. Bruna Santana',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Dra. Bruna Santana — Odontologia Moderna & Humanizada',
     description: 'Odontologia moderna, preventiva e estética para você sorrir com confiança.',
-    images: ['/og-image.png'],
+    images: ['/share-bruna.png'],
   },
   icons: {
     icon: '/favicon.ico',
