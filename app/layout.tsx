@@ -23,14 +23,6 @@ export const metadata: Metadata = {
     description: 'Transformação de sorrisos com cuidado, estética e naturalidade. Dra. Bruna Santana (CRO/PE: 21591).',
     url: 'https://drabruna-test.vercel.app',
     siteName: 'Dra. Bruna Santana',
-    images: [
-      {
-        url: '/opengraph-image.png',
-        width: 800,
-        height: 800,
-        alt: 'Dra. Bruna Santana',
-      },
-    ],
     locale: 'pt_BR',
     type: 'website',
   },
@@ -38,7 +30,6 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'Dra. Bruna Santana — Odontologia Moderna',
     description: 'Transformação de sorrisos com cuidado, estética e naturalidade.',
-    images: ['/opengraph-image.png'],
   },
   icons: {
     icon: [
