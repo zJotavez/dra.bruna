@@ -33,11 +33,11 @@ export default function Navbar() {
         isScrolled ? 'py-3' : 'py-7'
       }`}
       style={{
-        backgroundColor: `rgba(240, 248, 255, ${bgOpacity})`,
+        backgroundColor: `rgba(253, 252, 251, ${bgOpacity})`, // brand-light
         backdropFilter: `blur(${blurAmount}px) saturate(180%)`,
         WebkitBackdropFilter: `blur(${blurAmount}px) saturate(180%)`,
         borderBottom: isScrolled
-          ? '1px solid rgba(212,175,55,0.12)'
+          ? '1px solid rgba(193,154,107,0.12)' // brand-gold soft
           : '1px solid transparent',
         transition: 'all 0.6s cubic-bezier(0.22,1,0.36,1)',
       }}
@@ -51,14 +51,14 @@ export default function Navbar() {
           className="flex flex-col"
         >
           <motion.span
-            whileHover={{ color: '#D4AF37' }}
+            whileHover={{ color: '#C19A6B' }}
             transition={{ duration: 0.3 }}
-            className="font-playfair text-xl md:text-2xl tracking-widest font-light text-brand-black"
+            className="font-playfair text-xl md:text-2xl tracking-widest font-light text-brand-black uppercase"
           >
-            DRA. ALICE PINHO
+            Bruna Santana
           </motion.span>
           <span className="text-[10px] tracking-[0.3em] uppercase text-brand-gold font-inter -mt-1">
-            Odontologia Premium
+            Odontologia Moderna
           </span>
         </motion.div>
 
@@ -87,7 +87,7 @@ export default function Navbar() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.8 }}
-            whileHover={{ boxShadow: '0 0 28px rgba(212,175,55,0.3)' }}
+            whileHover={{ boxShadow: '0 0 28px rgba(193,154,107,0.3)' }}
             whileTap={{ scale: 0.95 }}
             className="px-8 py-3 bg-brand-black text-white text-[10px] uppercase tracking-widest font-medium hover:bg-brand-gold transition-all duration-500 rounded-sm"
           >
@@ -118,7 +118,7 @@ export default function Navbar() {
         animate={isMobileMenuOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="overflow-hidden"
-        style={{ backdropFilter: 'blur(20px)', backgroundColor: 'rgba(240,248,255,0.95)' }}
+        style={{ backdropFilter: 'blur(20px)', backgroundColor: 'rgba(253,252,251,0.95)' }}
       >
         <div className="p-8 flex flex-col gap-6 border-b border-brand-gold/10">
           {navLinks.map((item, i) => (

@@ -1,8 +1,9 @@
 'use client';
 
 import { motion, useScroll, useTransform, useSpring } from 'motion/react';
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
 import Image from 'next/image';
+import gsap from 'gsap';
 
 /* ── Word-by-word kinetic text animation ─────────────────── */
 function KineticWord({ word, delay }: { word: string; delay: number }) {
@@ -27,113 +28,106 @@ function KineticWord({ word, delay }: { word: string; delay: number }) {
 
 /* ── Animated counter for stats ─────────────────────────── */
 const stats = [
-  { value: '12+', label: 'Anos de excelência' },
-  { value: '2k+', label: 'Sorrisos transformados' },
-  { value: '99%', label: 'Índice de satisfação' },
+  { value: 'UPE', label: 'Formação Acadêmica' },
+  { value: '2k+', label: 'Vidas transformadas' },
+  { value: 'Premium', label: 'Atendimento Exclusivo' },
 ];
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
   });
 
+  useEffect(() => {
+    if (imageRef.current) {
+      gsap.fromTo(imageRef.current, 
+        { scale: 1.15, opacity: 0, filter: 'blur(20px)' }, 
+        { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 3, ease: "power2.out", delay: 0.5 }
+      );
+    }
+  }, []);
+
   /* ── Parallax layers ── */
-  const bgY     = useTransform(scrollYProgress, [0, 1], ['0%', '40%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.0, 1.12]);
-  const midY    = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
-  const fgY     = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
-  const opacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
+  const bgY     = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.0, 1.05]);
+  const fgY     = useTransform(scrollYProgress, [0, 1], ['0%', '-5%']);
+  const opacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
 
-  /* Smooth spring for parallax feel */
-  const bgYSpring = useSpring(bgY, { stiffness: 60, damping: 20 });
-
-  const titleWords   = ['Seu', 'sorriso', 'é', 'a'];
-  const accentWords  = ['assinatura'];
-  const trailingWords = ['da', 'sua', 'presença.'];
-  const baseDelay    = 3.6;
+  const titleWords   = ['Transformando', 'sorrisos', 'com'];
+  const accentWords  = ['cuidado,'];
+  const trailingWords = ['estética', 'e', 'naturalidade.'];
+  const baseDelay    = 1.2;
 
   return (
     <section
       ref={containerRef}
-      className="relative h-screen w-full flex items-center justify-center overflow-hidden"
+      className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-brand-light"
     >
-      {/* ── Layer 1: Background image (slowest parallax) ── */}
+      {/* ── Layer 1: Background Subtle Texture ── */}
       <motion.div
-        style={{ y: bgYSpring, scale: bgScale }}
-        className="absolute inset-0 z-0 will-change-transform"
+        style={{ y: bgY, scale: bgScale }}
+        className="absolute inset-0 z-0 will-change-transform opacity-30"
       >
         <Image
           src="/images/hero-clinica.png"
-          alt="Clínica Premium Dra. Alice Pinho"
+          alt="Ambiente Clínico Dra. Bruna Santana"
           fill
           priority
           className="object-cover"
         />
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-brand-black/50 z-10" />
       </motion.div>
 
-      {/* ── Layer 2: Animated gradient overlay (mid parallax) ── */}
-      <motion.div
-        style={{ y: midY }}
-        className="absolute inset-0 z-10 will-change-transform"
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 80% 60% at 50% 100%, rgba(212,175,55,0.08) 0%, transparent 70%)',
-            animation: 'gradientShift 10s ease infinite',
-            backgroundSize: '200% 200%',
-          }}
+      {/* ── Layer 2: Soft Gradient Overlays ── */}
+      <div className="absolute inset-0 z-10">
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-light/80 via-brand-light/40 to-brand-light" />
+        <div 
+          className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-nude/20 rounded-full blur-[120px] animate-pulse" 
+          style={{ animationDuration: '8s' }}
         />
-        {/* Bottom gradient fade to next section */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-brand-ice z-20" />
-      </motion.div>
+      </div>
 
-      {/* ── Layer 3: Content (foreground) ── */}
-      <motion.div
-        style={{ y: fgY, opacity }}
-        className="container mx-auto px-6 relative z-30 text-center will-change-transform"
-      >
-        <div className="max-w-5xl mx-auto">
-
-          {/* Eyebrow label */}
+      {/* ── Layer 3: Content ── */}
+      <div className="container mx-auto px-6 relative z-20 grid md:grid-cols-2 gap-12 items-center h-full pt-20">
+        
+        {/* Text Side */}
+        <motion.div
+          style={{ y: fgY, opacity }}
+          className="text-left will-change-transform"
+        >
           <motion.p
-            initial={{ opacity: 0, letterSpacing: '0.1em' }}
-            animate={{ opacity: 1, letterSpacing: '0.5em' }}
-            transition={{ duration: 1.8, delay: 3.4 }}
-            className="text-[10px] md:text-xs uppercase text-brand-gold mb-8 font-inter font-light"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="text-[10px] md:text-xs uppercase text-brand-gold mb-6 font-inter font-medium tracking-[0.4em]"
           >
-            A Excelência em Cada Detalhe
+            Odontologia Moderna & Humanizada
           </motion.p>
 
-          {/* ── Kinetic title ── */}
-          <div
-            className="text-4xl md:text-7xl lg:text-8xl font-playfair text-white mb-8 leading-[1.08] font-light"
-            style={{ perspective: '800px' }}
+          <h1 
+            className="text-5xl md:text-7xl lg:text-8xl font-playfair text-brand-black mb-8 leading-[1.1] font-light"
+            style={{ perspective: '1000px' }}
           >
-            <div className="mb-1">
+            <div className="flex flex-wrap">
               {titleWords.map((word, i) => (
-                <KineticWord key={word} word={word} delay={baseDelay + i * 0.12} />
+                <KineticWord key={word} word={word} delay={baseDelay + i * 0.1} />
               ))}
             </div>
-            <div>
+            <div className="flex flex-wrap">
               {accentWords.map((word, i) => (
                 <span key={word} className="word-overflow mr-[0.28em]">
                   <motion.span
-                    className="inline-block italic animated-gradient-gold"
+                    className="inline-block italic text-brand-gold"
                     initial={{ y: '110%', opacity: 0, rotateX: -40 }}
                     animate={{ y: '0%', opacity: 1, rotateX: 0 }}
                     transition={{
                       duration: 1.3,
-                      delay: baseDelay + (titleWords.length + i) * 0.12 + 0.05,
+                      delay: baseDelay + (titleWords.length + i) * 0.1,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    style={{ display: 'inline-block' }}
                   >
                     {word}
                   </motion.span>
@@ -143,72 +137,92 @@ export default function Hero() {
                 <KineticWord
                   key={word}
                   word={word}
-                  delay={baseDelay + (titleWords.length + accentWords.length + i) * 0.12 + 0.1}
+                  delay={baseDelay + (titleWords.length + accentWords.length + i) * 0.1}
                 />
               ))}
             </div>
-          </div>
+          </h1>
 
-          {/* Subtitle */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 5.0 }}
-            className="text-sm md:text-lg text-white/65 max-w-2xl mx-auto mb-12 font-inter font-light leading-relaxed tracking-wide"
+            transition={{ duration: 1, delay: 2.2 }}
+            className="text-sm md:text-lg text-brand-black/60 max-w-lg mb-10 font-inter font-light leading-relaxed tracking-wide"
           >
-            Odontologia estética de alto padrão, tecnologia avançada e uma experiência
-            criada para transformar autoestima e presença.
+            Odontologia moderna, preventiva e estética para você sorrir com confiança e naturalidade. 
+            Atendimento exclusivo focado no seu bem-estar.
           </motion.p>
 
-          {/* CTA buttons */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 5.3 }}
-            className="flex flex-col md:flex-row items-center justify-center gap-4"
+            transition={{ duration: 0.9, delay: 2.5 }}
+            className="flex flex-wrap gap-4"
           >
             <motion.button
-              whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(212,175,55,0.35)' }}
+              whileHover={{ scale: 1.05, backgroundColor: '#1A1A1A', color: '#FFF' }}
               whileTap={{ scale: 0.95 }}
-              className="px-12 py-4 bg-brand-gold text-white text-[11px] uppercase tracking-[0.25em] font-medium rounded-sm shadow-2xl shadow-brand-gold/20 transition-shadow"
+              className="px-10 py-4 bg-brand-gold text-white text-[11px] uppercase tracking-[0.25em] font-medium rounded-sm transition-all"
             >
               Agendar Consulta
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-12 py-4 glass border-white/20 text-white text-[11px] uppercase tracking-[0.25em] font-medium rounded-sm hover:border-brand-gold/40 transition-all"
+              className="px-10 py-4 border border-brand-black/10 text-brand-black text-[11px] uppercase tracking-[0.25em] font-medium rounded-sm hover:bg-brand-nude/20 transition-all"
             >
-              Conhecer a Clínica
+              Falar no WhatsApp
             </motion.button>
           </motion.div>
 
-          {/* Stats bar */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 5.8 }}
-            className="flex justify-center gap-12 mt-20"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 3.0 }}
+            className="flex gap-10 mt-16 border-t border-brand-black/5 pt-10"
           >
             {stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <p className="font-playfair text-2xl md:text-3xl text-brand-gold font-light">
-                  {s.value}
-                </p>
-                <p className="text-[9px] uppercase tracking-[0.3em] text-white/40 font-inter mt-1">
-                  {s.label}
-                </p>
+              <div key={s.label}>
+                <p className="font-playfair text-2xl text-brand-gold font-light">{s.value}</p>
+                <p className="text-[9px] uppercase tracking-[0.2em] text-brand-black/40 font-inter mt-1">{s.label}</p>
               </div>
             ))}
           </motion.div>
+        </motion.div>
+
+        {/* Image Side */}
+        <div className="relative h-[500px] md:h-[700px] flex items-center justify-center">
+          <div 
+            ref={imageRef}
+            className="relative w-full h-full max-w-[500px] z-10"
+          >
+            <div className="absolute inset-0 bg-brand-nude/30 rounded-t-full -z-10 translate-y-10 scale-95 blur-2xl" />
+            <Image
+              src="/images/bruna-perfil.png"
+              alt="Dra. Bruna Santana"
+              fill
+              className="object-contain object-bottom drop-shadow-2xl"
+              priority
+            />
+          </div>
+          
+          {/* Decorative Elements */}
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] border border-brand-gold/10 rounded-full -z-0 opacity-50"
+          />
+          <div className="absolute top-20 right-10 w-24 h-24 border-l border-t border-brand-gold/20 rounded-tl-3xl" />
+          <div className="absolute bottom-40 left-0 w-32 h-32 border-r border-b border-brand-gold/20 rounded-br-[50px]" />
         </div>
-      </motion.div>
+
+      </div>
 
       {/* ── Scroll indicator ── */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.6 }}
-        transition={{ delay: 6.2, duration: 1 }}
+        transition={{ delay: 3.5, duration: 1 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2"
       >
         <motion.div
@@ -216,7 +230,7 @@ export default function Hero() {
           transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
           className="w-[1px] h-12 bg-gradient-to-b from-brand-gold to-transparent"
         />
-        <span className="text-[8px] uppercase tracking-[0.5em] text-white/40">Scroll</span>
+        <span className="text-[8px] uppercase tracking-[0.5em] text-brand-black/40">Descobrir</span>
       </motion.div>
     </section>
   );

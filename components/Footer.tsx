@@ -10,12 +10,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
           {/* Brand */}
           <div className="md:col-span-2">
-            <h2 className="font-playfair text-3xl tracking-widest mb-6 font-light">DRA. ALICE PINHO</h2>
+            <h2 className="font-playfair text-3xl tracking-widest mb-6 font-light">DRA. BRUNA SANTANA</h2>
             <p className="text-white/40 font-inter text-sm leading-relaxed max-w-sm font-light">
-              Elevando a odontologia estética ao nível de arte. Tecnologia, exclusividade e transformação em um só lugar.
+              Odontologia moderna, estética e humanizada. Transformando sorrisos com naturalidade e confiança em Pernambuco.
             </p>
             <div className="flex gap-6 mt-10">
-              <a href="#" className="p-3 border border-white/10 rounded-full hover:bg-brand-gold hover:text-brand-black transition-all">
+              <a href="https://www.instagram.com/drabrunasantana/" target="_blank" className="p-3 border border-white/10 rounded-full hover:bg-brand-gold hover:text-brand-black transition-all">
                 <Instagram size={20} />
               </a>
               <a href="#" className="p-3 border border-white/10 rounded-full hover:bg-brand-gold hover:text-brand-black transition-all">
@@ -31,7 +31,7 @@ export default function Footer() {
           <div>
             <h4 className="text-[10px] uppercase tracking-[0.4em] text-brand-gold mb-8">Navegação</h4>
             <ul className="space-y-4">
-              {['Sobre', 'Tratamentos', 'Equipamentos', 'Clínica', 'Agendamento'].map(link => (
+              {['Sobre', 'Procedimentos', 'Clínica', 'Resultados', 'Agendamento'].map(link => (
                 <li key={link}>
                   <a href="#" className="text-sm text-white/60 hover:text-white transition-colors font-inter font-light flex items-center gap-2 group">
                     {link}
@@ -48,20 +48,19 @@ export default function Footer() {
             <div className="flex items-start gap-3 mb-6">
               <MapPin size={16} className="text-brand-gold shrink-0 mt-1" />
               <p className="text-sm text-white/60 leading-relaxed font-inter font-light">
-                Av. das Nações Unidas, 14401<br />
-                Torre Luxury, Sala 2104<br />
-                São Paulo, SP
+                Recife, Pernambuco<br />
+                Atendimento presencial e personalizado
               </p>
             </div>
             <p className="text-sm text-white font-inter font-light">
-              08:00 — 20:00 (Seg - Sex)
+              08:00 — 18:00 (Seg - Sex)
             </p>
           </div>
         </div>
 
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-[10px] uppercase tracking-widest text-white/30 font-inter">
-            © 2026 Dra. Alice Pinho — Todos os direitos reservados.
+            © 2026 Dra. Bruna Santana — Todos os direitos reservados.
           </p>
           <div className="flex gap-8">
             <a href="#" className="text-[10px] uppercase tracking-widest text-white/30 hover:text-white transition-colors">Privacidade</a>

@@ -113,7 +113,7 @@ function CaseRow({ item, index }: { item: (typeof cases)[0]; index: number }) {
 
 export default function Results() {
   return (
-    <section id="resultados" className="py-24 md:py-40 bg-brand-ice relative overflow-hidden">
+    <section id="resultados" className="py-24 md:py-40 bg-brand-light relative overflow-hidden">
       <div className="container mx-auto px-6">
 
         {/* Header */}
@@ -126,11 +126,11 @@ export default function Results() {
             className="max-w-2xl"
           >
             <span className="text-[10px] uppercase tracking-[0.5em] text-brand-gold font-inter mb-6 block">
-              Resultados Reais
+              Galeria de Casos
             </span>
             <h2 className="text-4xl md:text-6xl font-playfair text-brand-black font-light leading-tight">
               A transformação que <br />
-              <span className="italic">inspira confiança.</span>
+              <span className="italic text-brand-gold">inspira naturalidade.</span>
             </h2>
           </motion.div>
           <motion.p
@@ -140,7 +140,7 @@ export default function Results() {
             transition={{ delay: 0.4 }}
             className="text-brand-black/40 font-inter text-sm max-w-xs font-light"
           >
-            Preservamos a identidade de cada paciente entregando naturalidade e harmonia absoluta.
+            Cada sorriso é único. Nossa abordagem foca em resultados que respeitam sua identidade.
           </motion.p>
         </div>
 

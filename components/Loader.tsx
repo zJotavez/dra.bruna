@@ -27,9 +27,9 @@ export default function Loader() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.5, ease: "easeOut" }}
-              className="text-white font-playfair text-2xl md:text-4xl tracking-[0.2em] font-light"
+              className="text-white font-playfair text-2xl md:text-4xl tracking-[0.2em] font-light uppercase"
             >
-              DRA. ALICE PINHO
+              DRA. BRUNA SANTANA
             </motion.h1>
             <motion.div
               initial={{ scaleX: 0 }}
@@ -43,7 +43,7 @@ export default function Loader() {
               transition={{ duration: 1, delay: 1.5 }}
               className="mt-4 text-brand-gold/60 font-inter text-xs tracking-widest uppercase"
             >
-              Transformando Presença
+              Odontologia Moderna & Humanizada
             </motion.p>
           </div>
           

@@ -2,11 +2,12 @@
 @import "tw-animate-css";
 
 @theme {
-  --color-brand-gold: #D4AF37;
-  --color-brand-champagne: #F7E7CE;
-  --color-brand-nude: #F5F5DC;
-  --color-brand-ice: #F0F8FF;
-  --color-brand-black: #050505;
+  --color-brand-beige: #F5F5DC;
+  --color-brand-nude: #E3D5CA;
+  --color-brand-light: #FDFCFB;
+  --color-brand-gold: #C19A6B; /* Um dourado mais suave/areia */
+  --color-brand-ice: #F8F9FA;
+  --color-brand-black: #1A1A1A; /* Um preto mais suave para textos */
 }
 
 /* ─── Base ──────────────────────────────────────── */

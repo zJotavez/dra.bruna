@@ -15,21 +15,21 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'Dra. Alice Pinho — Odontologia Estética Premium',
-  description: 'Especialista em transformar sorrisos com tecnologia avançada, lentes de porcelana e atendimento exclusivo em São Paulo.',
-  keywords: ['dentista premium', 'lentes de contato dental', 'odontologia estética', 'dra alice pinho', 'sorriso perfeito'],
-  authors: [{ name: 'Dra. Alice Pinho' }],
+  title: 'Dra. Bruna Santana — Odontologia Moderna, Estética e Humanizada',
+  description: 'Cirurgiã-dentista formada pela UPE, com foco em odontologia preventiva, estética e tratamentos clínicos. Atendimento humanizado e personalizado.',
+  keywords: ['dentista recife', 'odontologia estética', 'dra bruna santana', 'clareamento dental', 'prevenção odontológica'],
+  authors: [{ name: 'Dra. Bruna Santana' }],
   openGraph: {
-    title: 'Dra. Alice Pinho — Odontologia Estética Premium',
-    description: 'Transformação de sorrisos com sofisticação, tecnologia e exclusividade. Conheça a clínica.',
-    url: 'https://dra-alice.vercel.app', // URL provisória para o Vercel
-    siteName: 'Dra. Alice Pinho',
+    title: 'Dra. Bruna Santana — Odontologia Moderna, Estética e Humanizada',
+    description: 'Transformando sorrisos com cuidado, estética e naturalidade. Conheça o atendimento humanizado da Dra. Bruna Santana.',
+    url: 'https://bruna-santana.vercel.app',
+    siteName: 'Dra. Bruna Santana',
     images: [
       {
-        url: '/images/dra-alice-perfil.jpg',
+        url: '/images/bruna-perfil.png',
         width: 1200,
         height: 630,
-        alt: 'Dra. Alice Pinho — Odontologia Estética',
+        alt: 'Dra. Bruna Santana — Odontologia Estética',
       },
     ],
     locale: 'pt_BR',
@@ -37,12 +37,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dra. Alice Pinho — Odontologia Estética Premium',
-    description: 'Transformação de sorrisos com tecnologia avançada e exclusividade.',
-    images: ['/images/dra-alice-perfil.jpg'],
+    title: 'Dra. Bruna Santana — Odontologia Moderna, Estética e Humanizada',
+    description: 'Odontologia moderna, preventiva e estética para você sorrir com confiança.',
+    images: ['/images/bruna-perfil.png'],
   },
   icons: {
-    icon: '/images/dra-alice-perfil.jpg', // Usando o perfil como favicon temporário
+    icon: '/images/bruna-perfil.png',
   },
 };
 

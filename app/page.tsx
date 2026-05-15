@@ -25,21 +25,21 @@ export default function Page() {
       <Testimonials />
       
       {/* Final CTA Section */}
-      <section className="relative py-32 md:py-60 overflow-hidden bg-brand-black flex items-center justify-center text-center">
+      <section className="relative py-32 md:py-60 overflow-hidden bg-[#1A1A1A] flex items-center justify-center text-center">
         <div className="absolute inset-0 z-0">
           <Image 
             src="/images/cta-background.png" 
-            alt="Clínica Dra. Alice Pinho" 
+            alt="Clínica Dra. Bruna Santana" 
             fill
-            className="object-cover opacity-30"
+            className="object-cover opacity-20"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] via-transparent to-[#1A1A1A]" />
         </div>
         
         <div className="container mx-auto px-6 relative z-10">
           <h2 className="text-4xl md:text-8xl font-playfair text-white mb-12 font-light leading-tight">
-            O sorriso certo muda a maneira como <br />
-            <span className="italic">o mundo percebe você.</span>
+            Sua jornada para um sorriso <br />
+            <span className="italic text-brand-gold">natural e confiante</span> começa aqui.
           </h2>
           <button className="px-12 py-5 bg-brand-gold text-white text-[11px] uppercase tracking-[0.3em] font-medium rounded-sm hover:scale-105 transition-transform duration-500 shadow-2xl shadow-brand-gold/20">
             Agendar minha avaliação

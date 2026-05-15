@@ -8,24 +8,24 @@ import { useMagneticEffect } from '@/hooks/useMagneticEffect';
 
 const services = [
   {
-    title: 'Lentes de Contato',
-    description: 'Transformação milimétrica com porcelanas ultrafinas para um sorriso perfeito e natural.',
+    title: 'Estética Dental',
+    description: 'Transformação do sorriso com facetas, lentes e restaurações estéticas de alta fidelidade.',
     image: '/images/servico-lentes.png',
   },
   {
-    title: 'Harmonização Oral',
-    description: 'Equilíbrio estético funcional entre dentes, lábios e face com precisão digital.',
-    image: '/images/servico-harmonizacao.png',
-  },
-  {
-    title: 'Clareamento Crystal',
-    description: 'Tecnologia de ponta para um branco natural, duradouro e com sensibilidade zero.',
+    title: 'Clareamento Dental',
+    description: 'Tecnologia avançada para um sorriso mais branco e luminoso com máximo conforto.',
     image: '/images/servico-clareamento.png',
   },
   {
-    title: 'Reabilitação 3D',
-    description: 'Planejamento digital completo para reconstruções precisas e altamente estéticas.',
+    title: 'Prevenção & Limpeza',
+    description: 'Cuidados essenciais e profilaxia profunda para manter sua saúde bucal em dia.',
     image: '/images/servico-reabilitacao.png',
+  },
+  {
+    title: 'Tratamento de Canal',
+    description: 'Procedimentos precisos e humanizados para preservar a estrutura natural do seu dente.',
+    image: '/images/servico-harmonizacao.png',
   },
 ];
 
@@ -151,13 +151,13 @@ function ViewAllButton() {
 
 export default function Services() {
   return (
-    <section id="serviços" className="py-24 md:py-40 bg-brand-ice relative overflow-hidden">
+    <section id="serviços" className="py-24 md:py-40 bg-brand-light relative overflow-hidden">
       {/* Subtle animated gradient bg */}
       <div
         className="absolute inset-0 pointer-events-none opacity-40"
         style={{
           background:
-            'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(212,175,55,0.04) 0%, transparent 70%)',
+            'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(193,154,107,0.04) 0%, transparent 70%)',
         }}
       />
 
@@ -171,11 +171,11 @@ export default function Services() {
             className="max-w-2xl"
           >
             <span className="text-[10px] uppercase tracking-[0.5em] text-brand-gold font-inter mb-6 block">
-              Tratamentos Premium
+              Tratamentos e Especialidades
             </span>
             <h2 className="text-4xl md:text-6xl font-playfair text-brand-black font-light leading-tight">
-              A arte do sorriso em <br />
-              <span className="italic">alta definição.</span>
+              Excelência em cada <br />
+              <span className="italic text-brand-gold">detalhe.</span>
             </h2>
           </motion.div>
 
